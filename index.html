@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Устав администрации</title>
+<!-- ЗАМЕНИТЕ жёлтые заглушки в квадратных скобках: [Ник 1], [Ник 2], [дата] -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1ee; --ink:#1d2b2a; --muted:#51615f; --line:#c9d2cf;
+  --work:#2f5d8a; --chat:#b9770e; --card:#f8faf8; --mark:#fff0b3;
+  --serif:'PT Serif',Georgia,'Times New Roman',serif;
+  --sans:'PT Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#141b1a;--ink:#e6ece9;--muted:#9fb0ac;--line:#2c3a38;--work:#7fb0e0;--chat:#e0a94a;--card:#1b2423;--mark:#4a3f12}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+.wrap{max-width:680px;margin:0 auto;padding:32px 20px 64px}
+h1,h2{font-family:var(--serif);line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,7vw,2.8rem);letter-spacing:-.01em}
+h2{font-size:1.45rem;margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line)}
+p{margin:.8rem 0}
+.lead{font-family:var(--serif);font-size:1.2rem;color:var(--muted);margin-top:.6rem}
+ul{padding-left:1.2rem;margin:.8rem 0}
+li{margin:.45rem 0}
+.ph{background:var(--mark);padding:0 .25em;border-radius:3px}
+nav{margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+nav a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--work);outline-offset:2px}
+
+.switch{display:grid;grid-template-columns:1fr 1fr;margin-top:1.4rem;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.switch button{font:700 1rem var(--sans);padding:.9rem .5rem;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.switch button[aria-pressed="true"]{color:#fff}
+.switch button[data-mode="work"][aria-pressed="true"]{background:var(--work)}
+.switch button[data-mode="chat"][aria-pressed="true"]{background:var(--chat)}
+.mode{margin-top:.9rem;padding:1rem 1.1rem;background:var(--card);border-left:6px solid var(--work);border-radius:0 8px 8px 0}
+.mode[data-mode="chat"]{border-left-color:var(--chat)}
+.mode h3{margin:0 0 .3rem;font:700 1.05rem var(--sans)}
+.mode ul{margin:.4rem 0 0}
+
+.rule{margin:.9rem 0;padding:.9rem 1.1rem;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.rule b{display:block;margin-bottom:.15rem}
+ol.steps{padding-left:1.3rem}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <h1>Устав администрации</h1>
+  <p class="lead">Сервер BlaideMC. Служебное и неслужебное общение разделены.</p>
+  <nav aria-label="Разделы">
+    <a href="#shift">Служебное время</a>
+    <a href="#work">Этика</a>
+    <a href="#boss">Субординация</a>
+    <a href="#review">Разбирательство</a>
+    <a href="#order">Регламент</a>
+    <a href="#rights">Полномочия</a>
+    <a href="#chat">Неслужебное общение</a>
+    <a href="#penalty">Ответственность</a>
+  </nav>
+</header>
+
+<section aria-labelledby="mode-title">
+  <h2 id="mode-title" style="border-top:0;padding-top:0;margin-top:2rem">Режим: служебный или неслужебный</h2>
+  <p>Один человек, два режима. Выберите режим, чтобы увидеть требования к поведению.</p>
+  <div class="switch" role="group" aria-label="Режим">
+    <button type="button" data-mode="work" aria-pressed="true">Служебное время</button>
+    <button type="button" data-mode="chat" aria-pressed="false">Неслужебное общение</button>
+  </div>
+  <div class="mode" id="modeCard" data-mode="work" aria-live="polite">
+    <h3>Служебное время</h3>
+    <ul>
+      <li>Деловой стиль, без нецензурной лексики и иронии в адрес игроков.</li>
+      <li>К руководству на «вы», в соответствии с субординацией.</li>
+      <li>Только выданные полномочия и только по служебной необходимости.</li>
+      <li>Вышестоящих не перебивать. Слово предоставлено, говорите. Не предоставлено, молчите.</li>
+      <li>Не повышать голос, не писать заглавными буквами, не создавать шум.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="shift">
+  <h2>Служебное время</h2>
+  <p>Служебным считается время, когда вы взаимодействуете с игроками или работаете в рабочем чате от имени администрации. В это время вы представляете сервер, и игроки оценивают его по вашему поведению.</p>
+  <ul>
+    <li>Вне служебного времени вы рядовой участник сообщества.</li>
+    <li>Если вы затрудняетесь определить свой режим, действуйте так, как если бы находились на службе.</li>
+  </ul>
+</section>
+
+<section id="work">
+  <h2>Служебная этика</h2>
+  <ul>
+    <li>Деловой стиль: вежливо, кратко, по существу. Нецензурная лексика, оскорбления и ирония в адрес игроков исключены.</li>
+    <li>Обращение игрока рассматривается по существу. В спор не вступайте: сошлитесь на пункт правил и закройте вопрос.</li>
+    <li>Решения коллег при игроках не обсуждаются и не оспариваются. Спорные вопросы выносятся в рабочий чат.</li>
+    <li>О допущенной ошибке немедленно сообщайте в рабочий чат. Сокрытие ошибки тяжелее самой ошибки.</li>
+    <li>Личные вопросы в рабочем чате не обсуждаются.</li>
+  </ul>
+</section>
+
+<section id="boss">
+  <h2>Субординация</h2>
+  <p>Руководство: <span class="ph">[Ник 1]</span> и <span class="ph">[Ник 2]</span>.</p>
+  <div class="rule"><b>Форма обращения</b>В служебное время к руководству обращаются на «вы», по нику, кратко и по существу.</div>
+  <div class="rule"><b>Каналы связи</b>Обращения и просьбы направляются в рабочий чат, а не в общий чат сервера и не в личные сообщения.</div>
+  <div class="rule"><b>Исполнение распоряжений</b>Распоряжение руководства подлежит немедленному исполнению. При несогласии распоряжение выполняется, а возражение излагается в рабочем чате после исполнения.</div>
+  <div class="rule"><b>Публичность</b>Решения руководства не обсуждаются и не критикуются в присутствии игроков.</div>
+  <div class="rule"><b>Недопустимость перебивания</b>Вышестоящего не перебивают, пока он говорит или пишет. Дополнение допускается после паузы.</div>
+  <div class="rule"><b>Явка</b>На службу приходят вовремя. О невозможности прибыть уведомляют заранее.</div>
+  <div class="rule"><b>Порядок обращения с вопросом</b>Кратко: что произошло, какое решение вы предлагаете, какое содействие требуется от руководителя.</div>
+  <div class="rule"><b>Замечания</b>Замечания принимаются спокойно, без оправданий и обид. Уточнение допускается после, по существу.</div>
+</section>
+
+<section id="review">
+  <h2>Служебное разбирательство</h2>
+  <p>Разбирательства проводятся по порядку делового совещания.</p>
+  <ul>
+    <li>Разбирательство ведёт вышестоящий. Слово предоставляет он.</li>
+    <li>Слово предоставлено: излагайте факты кратко и по существу. Не предоставлено: молчите и слушайте.</li>
+    <li>Перебивать вышестоящего и коллег недопустимо. Чтобы дополнить, напишите «прошу слово» и дождитесь разрешения.</li>
+    <li>Отвечайте на заданный вопрос, не уходите от темы и не перекладывайте ответственность на других.</li>
+    <li>Факты имеют приоритет над эмоциями. Добровольное признание ошибки учитывается как смягчающее обстоятельство.</li>
+    <li>Итог объявляет вышестоящий. Решение не оспаривается на месте. Возражение подаётся позже в рабочем чате, по существу.</li>
+    <li>Содержание разбирательства не разглашается в общем чате и при игроках.</li>
+  </ul>
+</section>
+
+<section id="order">
+  <h2>Служебный регламент</h2>
+  <p>Нормы служебного поведения. Действуют в течение всего служебного времени.</p>
+
+  <p><b>Отношения с коллегами и руководством</b></p>
+  <ul>
+    <li>Не перебивайте вышестоящих и коллег. Дослушайте до конца, затем отвечайте.</li>
+    <li>Говорит один, остальные слушают. Одновременные высказывания и шум недопустимы.</li>
+    <li>Не повышайте голос. В чате не используйте заглавные буквы для крика и избыточные восклицательные знаки.</li>
+    <li>Не оскорбляйте коллег и не высмеивайте их ошибки.</li>
+    <li>Не обсуждайте коллег и руководство за их спиной. Претензии высказываются лично или в рабочем чате.</li>
+    <li>Замечания принимайте корректно, без грубости.</li>
+    <li>Проявляйте уважение к вышестоящим: без хамства, передразнивания и демонстративного пренебрежения.</li>
+  </ul>
+
+  <p><b>Исполнение обязанностей</b></p>
+  <ul>
+    <li>Указание выполняется, возражения излагаются после, по существу.</li>
+    <li>Принятое обязательство исполняется. При невозможности исполнения уведомите заблаговременно и назовите причину.</li>
+    <li>Каждый отвечает за свои слова и действия и не перекладывает ответственность на других.</li>
+    <li>Вопрос задаётся один раз и чётко, без многократных повторов.</li>
+    <li>В чужую работу без просьбы не вмешивайтесь. По обращению окажите содействие.</li>
+    <li>Новичкам оказывайте помощь, а не насмешки.</li>
+  </ul>
+
+  <p><b>Рабочий чат</b></p>
+  <ul>
+    <li>Одно сообщение, одна мысль. Спам, флуд и «шуточные» картинки исключены.</li>
+    <li>Одна тема в единицу времени. Чужую тему не перебивайте своей.</li>
+    <li>Не реагируйте на сообщения, адресованные не вам.</li>
+    <li>Если вопрос не относится к вашей компетенции и вас не спрашивали, не вмешивайтесь.</li>
+  </ul>
+
+  <p><b>Квалификационные требования</b></p>
+  <ul>
+    <li>Обязательное знание РП-терминов.</li>
+    <li>Минимально допустимое знание РП-терминов: 5.</li>
+  </ul>
+</section>
+
+<section id="rights">
+  <h2>Полномочия и служебные команды</h2>
+  <ul>
+    <li>Используйте только выданные вам полномочия.</li>
+    <li>Незнакомую команду сначала проверьте на тестовом мире или согласуйте со старшим.</li>
+    <li>Тяжёлые и массовые команды (большие значения параметров, массовые изменения мира) применяются только по согласованию с руководством.</li>
+    <li>О любом сбое, вызванном вашими действиями, сообщайте немедленно.</li>
+  </ul>
+</section>
+
+<section id="chat">
+  <h2>Неслужебное общение</h2>
+  <p>В общем чате и неформальных каналах допускается любой стиль: шутки, мемы, свободная лексика.</p>
+  <ul>
+    <li>Единственное ограничение: общение не должно превращаться в травлю конкретных людей или нарушение правил сервера.</li>
+    <li>Должностное положение не используется для давления на игроков и получения привилегий.</li>
+    <li>Служебные вопросы в неформальных каналах не решаются. Для них есть рабочий чат.</li>
+  </ul>
+</section>
+
+<section id="penalty">
+  <h2>Дисциплинарная ответственность</h2>
+  <p>Меры применяются поэтапно, чтобы всем было ясно заранее:</p>
+  <ol class="steps">
+    <li>Устное замечание в рабочем чате.</li>
+    <li>Письменное предупреждение и временное ограничение полномочий.</li>
+    <li>Освобождение от должности.</li>
+  </ol>
+  <p>Крик, заглавные буквы вместо крика, перебивание вышестоящих и шум в служебное время считаются дисциплинарными нарушениями и рассматриваются по этой же схеме.</p>
+  <p>Умышленный вред серверу и злоупотребление полномочиями влекут немедленное освобождение от должности (третий этап).</p>
+</section>
+
+<footer>
+  Редакция от <span class="ph">[дата]</span>. Вопросы по уставу направляйте в рабочий чат.
+</footer>
+
+</main>
+
+<script>
+(function () {
+  var card = document.getElementById('modeCard');
+  var buttons = document.querySelectorAll('.switch button');
+  var data = {
+    work: {
+      title: 'Служебное время',
+      items: [
+        'Деловой стиль, без нецензурной лексики и иронии в адрес игроков.',
+        'К руководству на «вы», в соответствии с субординацией.',
+        'Только выданные полномочия и только по служебной необходимости.',
+        'Вышестоящих не перебивать. Слово предоставлено, говорите. Не предоставлено, молчите.',
+        'Не повышать голос, не писать заглавными буквами, не создавать шум.'
+      ]
+    },
+    chat: {
+      title: 'Неслужебное общение',
+      items: [
+        'Неформальный стиль: шутки, мемы, свободная лексика.',
+        'Без травли конкретных людей и нарушений правил сервера.',
+        'Служебные вопросы переносите в рабочий чат.'
+      ]
+    }
+  };
+  function show(mode) {
+    var d = data[mode];
+    card.setAttribute('data-mode', mode);
+    card.innerHTML = '<h3></h3><ul></ul>';
+    card.querySelector('h3').textContent = d.title;
+    var ul = card.querySelector('ul');
+    d.items.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false');
+    });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-mode')); });
+  });
+})();
+</script>
+</body>
+</html>
